@@ -1,8 +1,3 @@
-/*
-    compile and run with:
-        gcc example-usage.c; ./a.exe
-*/
-
 #define TIME_FUNCTION_IMPLEMENTATION
 #include "time-function.h"
 
