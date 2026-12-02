@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include <inttypes.h>
 #include <math.h>
 #include <time.h> /* for clock_gettime(). i thought i read there was some portability issue with this header or this function though */
 #include <x86intrin.h> /* for __rdtsc(). i think this doesn't work if you're not using gcc */
@@ -25,6 +26,7 @@ void* Time_function(void* (*func)(void*), void* func_handle, uint8_t* func_label
 	struct timespec wall_clock_timer_end;
 	int64_t timer_nanoseconds;
 	double f_timer_nanoseconds;
+	float f_timer_scaled_by_denomination;
 	int32_t timer_logarithm;
 	int32_t timer_logarithm_1000;
 
@@ -38,7 +40,8 @@ void* Time_function(void* (*func)(void*), void* func_handle, uint8_t* func_label
     cpu_cycles_timer_end = __rdtsc();
     clock_gettime(CLOCK_REALTIME, &wall_clock_timer_end);
 
-    printf("\n%s\n    %lu cycles", func_label, cpu_cycles_timer_end - cpu_cycles_timer_start); /* probably accurate within 10 cycles */
+    /* probably accurate within 10 cycles */
+    printf("\n%s\n    %" PRIu64 " cycles", func_label, cpu_cycles_timer_end - cpu_cycles_timer_start);
 
     timer_nanoseconds = (int64_t)(wall_clock_timer_end.tv_sec - wall_clock_timer_start.tv_sec) * 1000000000;
     timer_nanoseconds += wall_clock_timer_end.tv_nsec - wall_clock_timer_start.tv_nsec;
@@ -46,9 +49,16 @@ void* Time_function(void* (*func)(void*), void* func_handle, uint8_t* func_label
     if (timer_nanoseconds < 100000000000) { /* 100 seconds */
         timer_logarithm = (int32_t)log10(f_timer_nanoseconds);
         timer_logarithm_1000 = timer_logarithm / 3;
-        f_timer_nanoseconds /= pow(1000, timer_logarithm_1000);
+        f_timer_scaled_by_denomination = (float)(f_timer_nanoseconds / pow(1000, timer_logarithm_1000));
         timer_logarithm -= timer_logarithm_1000 * 3;
-        printf("\n    %.*f %s", 2 - timer_logarithm, f_timer_nanoseconds, Time_function__time_denominations[timer_logarithm_1000]);
+        /* accurate within 100 nanoseconds */
+        printf("\n    %.*f %s", 2 - timer_logarithm, f_timer_scaled_by_denomination, Time_function__time_denominations[timer_logarithm_1000]);
+        if (timer_nanoseconds < 10000) {
+//            printf("    (accurate within 100 ns)");
+//            printf("    (100 ns margin of error)");
+            printf("    (+/- 100 ns)");
+//            printf("    (+- 100 ns)");
+        }
     } else {
         printf("\n    %.0f s", f_timer_nanoseconds / 1000000000);
     }
