@@ -17,7 +17,7 @@ void* Foo(void* handle) {
 
 int main(void) {
     int a = 9;
-    char* string = Time_function(&Foo, &a, "timing");
+    char* string = Time_function(&Foo, &a, "foo timing");
     printf(string);
     return 0;
 }
