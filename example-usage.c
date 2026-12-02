@@ -6,20 +6,18 @@
 #define TIME_FUNCTION_IMPLEMENTATION
 #include "time-function.h"
 
-#include <stdint.h>
 #include <stdio.h>
-#include <inttypes.h>
 
-void* main2(void* handle) {
-    uint16_t* a_p = handle;
-    uint8_t* buffer = malloc(sizeof (uint8_t) * 4096);
-    sprintf(buffer, "\na: %" PRIu16, *a_p);
+void* Foo(void* handle) {
+    int* a_p = handle;
+    char* buffer = malloc(sizeof (char) * 4096);
+    sprintf(buffer, "\na: %d", *a_p);
     return buffer;
 }
 
 int main(void) {
-    uint16_t a = 9;
-    uint8_t* string = Time_function(&main2, &a, "timing");
+    int a = 9;
+    char* string = Time_function(&Foo, &a, "timing");
     printf(string);
     return 0;
 }

@@ -11,15 +11,15 @@
      #ifndef __GNUC__
 */
 
-void* Time_function(void* (*func)(void*), void* func_handle, uint8_t* func_label);
+void* Time_function(void* (*func)(void*), void* func_handle, char* func_label);
 
 #endif /* TIME_FUNCTION_H_ */
 
 #ifdef TIME_FUNCTION_IMPLEMENTATION
 
-const uint8_t* Time_function__time_denominations[5] = { "ns", "us", "ms", "s" };
+const char* Time_function__time_denominations[5] = { "ns", "us", "ms", "s" };
 
-void* Time_function(void* (*func)(void*), void* func_handle, uint8_t* func_label) {
+void* Time_function(void* (*func)(void*), void* func_handle, char* func_label) {
 	uint64_t cpu_cycles_timer_start;
 	uint64_t cpu_cycles_timer_end;
 	struct timespec wall_clock_timer_start;
@@ -54,10 +54,10 @@ void* Time_function(void* (*func)(void*), void* func_handle, uint8_t* func_label
         /* accurate within 100 nanoseconds */
         printf("\n    %.*f %s", 2 - timer_logarithm, f_timer_scaled_by_denomination, Time_function__time_denominations[timer_logarithm_1000]);
         if (timer_nanoseconds < 10000) {
-//            printf("    (accurate within 100 ns)");
-//            printf("    (100 ns margin of error)");
+/*            printf("    (accurate within 100 ns)"); */
+/*            printf("    (100 ns margin of error)"); */
             printf("    (+/- 100 ns)");
-//            printf("    (+- 100 ns)");
+/*            printf("    (+- 100 ns)"); */
         }
     } else {
         printf("\n    %.0f s", f_timer_nanoseconds / 1000000000);
