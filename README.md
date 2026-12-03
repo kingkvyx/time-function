@@ -1,6 +1,5 @@
 ## about
 
-a library for timing functions in your code to see how long they take to execute.  
 two things are measured: cpu clock cycles and real time.  
 ```
 Foo timing
