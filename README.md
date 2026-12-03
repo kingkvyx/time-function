@@ -1,11 +1,11 @@
 ## about
 
 a library for timing functions in your code to see how long they take to execute.  
-two things are measured: cpu clock cycles and seconds/ms/us/ns.  
+two things are measured: cpu clock cycles and real time.  
 ```
-foo timing
-    31806 cycles
-    8.50 us    (+/- 100 ns)
+Foo timing
+    152912 cycles
+    40.4 u
 ```
 
 ## how-to
