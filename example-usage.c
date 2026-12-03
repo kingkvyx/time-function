@@ -16,8 +16,8 @@ int main(void) {
     Time_function(&Foo, 0, "Foo timing");
 
     int a = 9;
-    char* string = Time_function(&Bar, &a, "Bar timing");
-    printf(string);
+    int* p_value = Time_function(&Bar, &a, "Bar timing");
+    printf("\nvalue: %d", *p_value);
 
     return 0;
 }
@@ -28,8 +28,9 @@ void* Foo(void*) {
 }
 
 void* Bar(void* handle) {
-    int* a_p = handle;
-    char* buffer = malloc(sizeof (char) * 4096);
-    sprintf(buffer, "\na: %d", *a_p);
-    return buffer;
+    int* p_a = handle;
+
+    static int value;
+    value = *p_a + 5;
+    return &value;
 }
