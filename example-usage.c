@@ -22,7 +22,7 @@ int main(void) {
     return 0;
 }
 
-void* Foo(void* handle) {
+void* Foo(void*) {
     printf("\nhello chat");
     return 0;
 }
