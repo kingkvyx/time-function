@@ -5,7 +5,7 @@ two things are measured: cpu clock cycles and real time.
 ```
 Foo timing
     152912 cycles
-    40.4 u
+    40.4 us
 ```
 
 ## how-to
