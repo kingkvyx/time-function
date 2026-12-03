@@ -8,7 +8,7 @@ Foo timing
 ```
 
 ## how-to
-because this is a header-only library, you need to define `TIME_FUNCTION_IMPLEMENTATION` in one of your source files before you include the library.  
+you need to define `TIME_FUNCTION_IMPLEMENTATION` in one of your source files before you include the library.  
 ```C
 #define TIME_FUNCTION_IMPLEMENTATION
 #include "time-function.h"
