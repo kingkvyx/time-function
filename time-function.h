@@ -10,6 +10,7 @@
 /* TODO: change the header file (and functions) if we can't use x86intrin.h
      #ifndef __GNUC__
 */
+/* TODO: change at what threshold real time is estimated based on the operating system, because i've heard linux timings can be more granular than windows */
 
 void* Time_function(void* (*func)(void*), void* func_handle, char* func_label);
 

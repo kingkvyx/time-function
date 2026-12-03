@@ -13,6 +13,7 @@ you need to define `TIME_FUNCTION_IMPLEMENTATION` in one of your source files be
 #define TIME_FUNCTION_IMPLEMENTATION
 #include "time-function.h"
 ```
+depending on your environment, you might need to add the compiler flag `-lm`.  
 
 
 there's only one function:
