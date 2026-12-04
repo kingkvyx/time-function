@@ -1,6 +1,6 @@
 /*
-    compile and run with:
-        gcc example-usage.c -lm; ./a.exe
+    compile with:
+        gcc example-usage.c -lm
 */
 
 #define TIME_FUNCTION_IMPLEMENTATION
@@ -17,7 +17,7 @@ int main(void) {
 
     int a = 9;
     int* p_value = Time_function(&Bar, &a, "Bar timing");
-    printf("\nvalue: %d", *p_value);
+    printf("\nvalue: %d\n", *p_value);
 
     return 0;
 }
