@@ -1,6 +1,6 @@
 /*
     compile with:
-        gcc example-usage.c -lm
+        gcc example-usage.c
 */
 
 #define TIME_FUNCTION_IMPLEMENTATION

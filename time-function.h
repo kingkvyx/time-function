@@ -4,7 +4,6 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <inttypes.h>
-#include <math.h>
 #include <time.h> /* for clock_gettime(). i thought i read there was some portability issue with this header or this function though */
 #include <x86intrin.h> /* for __rdtsc(). i think this doesn't work if you're not using gcc */
 /* TODO: change the header file (and functions) if we can't use x86intrin.h
@@ -25,7 +24,18 @@ const float time_function__assumed_cpu_clock_speed = 4500; /* the unit is megahe
     TODO (maybe): estimate or query cpu clock speed
 */
 
-const char* Time_function__time_denominations[4] = { "ns", "us", "ms", "s" };
+const char* time_function__time_denominations[4] = { "ns", "us", "ms", "s" };
+const float time_function__pow_1000_lookup_table[5] = { 1, 1000, 1000000, 1000000000, 1000000000000 };
+
+double Time_function__fyl2x(double anti_logarithm, double multiplier) {
+    double result;
+    asm ("fyl2x" : "=t" (result) : "0" (anti_logarithm), "u" (multiplier));
+    return result;
+}
+double Time_function__log10(double anti_logarithm) {
+    /* change of base formula */
+    return Time_function__fyl2x(anti_logarithm, 1 / 3.32192809); // 3.32192809 is the base-2 logarithm of 10
+}
 
 void* Time_function(void* (*func)(void*), void* func_handle, char* func_label) {
 	uint64_t cpu_cycles_timer_start;
@@ -88,12 +98,13 @@ void* Time_function(void* (*func)(void*), void* func_handle, char* func_label) {
     } else if (f_timer_nanoseconds < 100000000000) { /* 100 seconds */
         /* there's an unreachable bug where this block's printf doesn't show up in the terminal
            if the time we measured is too short. i don't know why. */
-        timer_logarithm = (int32_t)log10(f_timer_nanoseconds);
+        timer_logarithm = (int32_t)Time_function__log10(f_timer_nanoseconds);
         timer_logarithm_1000 = timer_logarithm / 3;
-        f_timer_scaled_by_denomination = (float)(f_timer_nanoseconds / pow(1000, timer_logarithm_1000));
+
+        f_timer_scaled_by_denomination = (float)(f_timer_nanoseconds / time_function__pow_1000_lookup_table[timer_logarithm_1000]);
         timer_logarithm -= timer_logarithm_1000 * 3;
         /* accurate within 100 nanoseconds */
-        printf("\n    %.*f %s", 2 - timer_logarithm, f_timer_scaled_by_denomination, Time_function__time_denominations[timer_logarithm_1000]);
+        printf("\n    %.*f %s", 2 - timer_logarithm, f_timer_scaled_by_denomination, time_function__time_denominations[timer_logarithm_1000]);
     } else {
         f_timer_scaled_by_denomination = f_timer_nanoseconds / 1000000000;
         printf("\n    %.0f s", f_timer_scaled_by_denomination);

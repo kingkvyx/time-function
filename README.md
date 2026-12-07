@@ -1,5 +1,7 @@
 ## about
 
+probably only works on x86 with GCC.  
+
 two things are measured: cpu clock cycles and real time.  
 ```
 Foo timing
@@ -12,8 +14,7 @@ you need to define `TIME_FUNCTION_IMPLEMENTATION` in one of your source files be
 ```C
 #define TIME_FUNCTION_IMPLEMENTATION
 #include "time-function.h"
-```
-depending on your environment, you might need to add the compiler flag `-lm`.  
+``` 
 
 
 there's only one function:
